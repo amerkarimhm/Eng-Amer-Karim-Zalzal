@@ -214,6 +214,7 @@ table.dt td.num,table.dt td b{color:var(--grn2)}
       <li><a href="#heights">عدد الأدوار</a></li>
       <li><a href="#rsec">معامل المقاومة</a></li>
       <li><a href="#dist">توزيع القوى</a></li>
+      <li><a href="#cost">الكميات والتكلفة</a></li>
       <li><a href="#method">طريقة الحساب</a></li>
       <li><a href="#faq">أسئلة شائعة</a></li>
       <li><a href="docs.html">التوثيق</a></li>
@@ -280,6 +281,19 @@ table.dt td.num,table.dt td b{color:var(--grn2)}
       <div class="f"><label for="vgap">أدنى نسبة قص مقبولة (٪ من الوزن)</label>
         <div class="row"><input type="number" id="vgap" min="1" max="20" step="0.5" value="5"><input type="range" id="vgapR" min="1" max="20" step="0.5" value="5"><span class="val" id="vgapV">٥٫٠</span></div>
         <div class="hint">أقل من كده تحذير</div></div>
+      <div class="f"><label for="tw">سمك حائط القص (م)</label>
+        <div class="row"><input type="number" id="tw" min="0.15" max="0.4" step="0.05" value="0.25"><input type="range" id="twR" min="0.15" max="0.4" step="0.05" value="0.25"><span class="val" id="twV">٠٫٢٥</span></div>
+        <div class="hint">شائع ٢٠–٣٠ سم</div></div>
+      <div class="f"><label for="tau">إجهاد القص المسموح في الحائط (م.ب)</label>
+        <div class="row"><input type="number" id="tau" min="1" max="4" step="0.1" value="2.0"><input type="range" id="tauR" min="1" max="4" step="0.1" value="2.0"><span class="val" id="tauV">٢٫٠</span></div>
+        <div class="hint">خرسانة ٣٠ م.ب: ١٫٦–٢٫٧</div></div>
+      <div class="f"><label for="rho">نسبة حديد الحوائط (٪ من الحجم)</label>
+        <div class="row"><input type="number" id="rho" min="0.15" max="1.5" step="0.05" value="1.2"><input type="range" id="rhoR" min="0.15" max="1.5" step="0.05" value="1.2"><span class="val" id="rhoV">١٫٢٠</span></div>
+        <div class="hint">حوائط القص عمليًا ١–١٫٥٪ · الحد الأدنى ٠٫٢٥٪</div></div>
+      <div class="f"><label for="pc">سعر متر الخرسانة (جنيه/م³)</label>
+        <div class="row"><input type="number" id="pc" min="1500" max="6000" step="100" value="3200"><input type="range" id="pcR" min="1500" max="6000" step="100" value="3200"><span class="val" id="pcV">٣٢٠٠</span></div></div>
+      <div class="f"><label for="ps">سعر طن الحديد (جنيه/طن)</label>
+        <div class="row"><input type="number" id="ps" min="20000" max="60000" step="1000" value="45000"><input type="range" id="psR" min="20000" max="60000" step="1000" value="45000"><span class="val" id="psV">٤٥٠٠٠</span></div></div>
     </div>
     <div class="res" id="res">
       <div class="kpi hero-k"><div class="k">القص القاعدي V</div><div class="v" id="oV">—<span class="u"> ك.ن</span></div></div>
@@ -295,6 +309,14 @@ table.dt td.num,table.dt td b{color:var(--grn2)}
       <div class="kpi"><div class="k">قوة الدور الأول</div><div class="v" id="oFn">—<span class="u"> ك.ن</span></div></div>
       <div class="kpi"><div class="k">مجموع القوى</div><div class="v" id="oSum">—<span class="u"> ك.ن</span></div></div>
       <div class="kpi"><div class="k">Σ وزن × ارتفاع</div><div class="v" id="oDen">—<span class="u"> ك.ن.م</span></div></div>
+      <div class="kpi"><div class="k">طول الحوائط المطلوب</div><div class="v" id="oLw">—<span class="u"> م</span></div></div>
+      <div class="kpi"><div class="k">مساحة الحوائط</div><div class="v" id="oAw">—<span class="u"> م²</span></div></div>
+      <div class="kpi"><div class="k">حجم الخرسانة</div><div class="v" id="oVc">—<span class="u"> م³</span></div></div>
+      <div class="kpi"><div class="k">وزن الحديد</div><div class="v" id="oWs">—<span class="u"> كجم</span></div></div>
+      <div class="kpi"><div class="k">تكلفة الخرسانة</div><div class="v" id="oConc">—<span class="u"> جنيه</span></div></div>
+      <div class="kpi"><div class="k">تكلفة الحديد</div><div class="v" id="oSteel">—<span class="u"> جنيه</span></div></div>
+      <div class="kpi hero-k"><div class="k">إجمالي تكلفة الحوائط</div><div class="v" id="oTot">—<span class="u"> جنيه</span></div></div>
+      <div class="kpi"><div class="k">تكلفة المتر الطولي</div><div class="v" id="oPerM">—<span class="u"> جنيه/م</span></div></div>
     </div>
     <div class="note" id="note">—</div>
   </section>
@@ -322,6 +344,15 @@ table.dt td.num,table.dt td b{color:var(--grn2)}
     <p class="muted">القوة بتزيد مع الارتفاع: الدور الأخير بياخد أكبر قوة، والقاعدة بتشيل مجموعها.</p>
     <div class="panel" style="padding:6px 14px 14px"><table class="dt" id="dTbl">
       <thead><tr><th>الدور</th><th>الارتفاع</th><th>القوة Fi</th><th>قص الدور</th><th>نسبة من الوزن</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="blk" id="cost">
+    <h2>الكميات والتكلفة — سمك الحائط</h2>
+    <p class="muted">حجم الخرسانة والحديد بيتحدد من مساحة الحوائط المطلوبة للقص، والسمك بيغيّر طول الحوائط وتوزيعها مش الحجم الكلي.</p>
+    <div class="panel" style="padding:6px 14px 14px"><table class="dt" id="wTbl">
+      <thead><tr><th>سمك الحائط</th><th>طول الحوائط</th><th>المساحة</th><th>الحديد</th><th>التكلفة</th><th>جنيه/م</th></tr></thead>
       <tbody></tbody>
     </table></div>
   </section>
@@ -374,9 +405,9 @@ function el(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t);
 function clamp(v,lo,hi){ if(!isFinite(v)) return lo; return Math.min(hi,Math.max(lo,v)); }
 
 var LIM={floors:[3,30],floorH:[2.8,5],wf:[500,6000],ct:[0.03,0.09],sds:[0.05,1.2],
-  imp:[1,1.5],resp:[2,8],vgap:[0.01,0.2]};
-var DEC={floors:0,floorH:1,wf:0,ct:3,sds:2,imp:1,resp:1,vgap:2};
-var STEP={floors:1,floorH:0.1,wf:100,ct:0.001,sds:0.01,imp:0.05,resp:0.5,vgap:0.01};
+  imp:[1,1.5],resp:[2,8],vgap:[1,20],tw:[0.15,0.4],tau:[1,4],rho:[0.15,1.5],pc:[1500,6000],ps:[20000,60000]};
+var DEC={floors:0,floorH:1,wf:0,ct:3,sds:2,imp:1,resp:1,vgap:1,tw:2,tau:1,rho:2,pc:0,ps:0};
+var STEP={floors:1,floorH:0.1,wf:100,ct:0.001,sds:0.01,imp:0.05,resp:0.5,vgap:0.5,tw:0.05,tau:0.1,rho:0.05,pc:100,ps:1000};
 var G=9.81;
 
 var CLAMPS=[];
@@ -417,6 +448,15 @@ function run(o){
     sumF += Fi;
   }
   var vGap=(V/W)*100;
+  // طبقة الكميات والتكلفة
+  var Lw=V/(o.tau*0.8*o.tw*1000);          // متر طول حوائط مطلوب
+  var Aw=Lw*H;                              // م² مساحة الحوائط
+  var Vc=Aw*o.tw;                           // م³ خرسانة
+  var Ws=(o.rho/100)*Vc*7850;               // كجم حديد
+  var cConc=Vc*o.pc, cSteel=(Ws/1000)*o.ps;
+  var cTot2=cConc+cSteel;
+  var nWall=Math.ceil(Lw/3);
+  var perM=(Lw>0)? cTot2/Lw : 0;
   var st, sc;
   if(vGap<o.vgap){ st="قص قاعدي أقل من الحد الأدنى"; sc="bad"; }
   else if(T>2.0){ st="الدور طويل جدًا"; sc="bad"; }
@@ -424,22 +464,27 @@ function run(o){
   else if(T<0.1){ st="مبنى قصير وصلب"; sc="warn"; }
   else { st="منظومة متوازنة"; sc="ok"; }
   return {n:n,H:H,T:T,cs0:cs0,csMin:csMin,cs:cs,W:W,V:V,denom:denom,vGap:vGap,
-    Mo:Mo,sumF:sumF,forces:forces,st:st,sc:sc};
+    Mo:Mo,sumF:sumF,forces:forces,Lw:Lw,Aw:Aw,Vc:Vc,Ws:Ws,cConc:cConc,cSteel:cSteel,
+    cTot2:cTot2,nWall:nWall,perM:perM,st:st,sc:sc};
 }
 
 function calc(){
   CLAMPS=[];
   var o={floors:read("floors"),floorH:read("floorH"),wf:read("wf"),ct:read("ct"),
-    sds:read("sds"),imp:read("imp"),resp:read("resp"),vgap:read("vgap")};
+    sds:read("sds"),imp:read("imp"),resp:read("resp"),vgap:read("vgap"),
+    tw:read("tw"),tau:read("tau"),rho:read("rho"),pc:read("pc"),ps:read("ps")};
   var d=run(o), r={};
   for(var x in o) r[x]=o[x];
-  ["n","H","T","cs0","csMin","cs","W","V","denom","vGap","Mo","sumF","forces","st","sc"].forEach(function(kk){ r[kk]=d[kk]; });
+  ["n","H","T","cs0","csMin","cs","W","V","denom","vGap","Mo","sumF","forces","Lw","Aw","Vc","Ws","cConc","cSteel","cTot2","nWall","perM","st","sc"].forEach(function(kk){ r[kk]=d[kk]; });
   return r;
 }
 
 function note(r){
   var iss=[];
   var s="مبنى "+ar(r.n,0)+" دور بارتفاع دور "+ar(r.floorH,1)+" م: ارتفاع كلي "+ar(r.H,1)+" م، والدور الأساسي T = "+ar(r.ct,3)+" × "+ar(r.H,1)+"^٠٫٧٥ = "+ar(r.T,3)+" ث. معامل القص Cs = "+ar(r.sds,2)+" × "+ar(r.imp,1)+" ÷ "+ar(r.resp,1)+" = "+ar(r.cs,4)+" (والحد الأدنى "+ar(r.csMin,4)+"). وزن المبنى "+ar(r.W,0)+" ك.ن، فالقص القاعدي V = "+ar(r.V,1)+" ك.ن = "+ar(r.vGap,1)+"٪ من الوزن، وعزم الانقلاب عند القاعدة "+ar(r.Mo,0)+" ك.ن.م.";
+  s += " طبقة الكميات: بجهد قص مسموح "+ar(r.tau,1)+" م.ب، السمك "+ar(r.tw,2)+" م بيحدد الطول المطلوب (الطول × السمك = مساحة القص)، فمحتاج "+ar(r.Lw,2)+" م طول حوائط بمساحة "+ar(r.Aw,1)+" م² وخرسانة "+ar(r.Vc,2)+" م³ وحديد "+ar(r.Ws,0)+" كجم بنسبة "+ar(r.rho,2)+"٪، فالتكلفة "+ar(r.cConc,0)+" خرسانة + "+ar(r.cSteel,0)+" حديد = "+ar(r.cTot2,0)+" جنيه، يعني "+ar(r.perM,0)+" جنيه لكل متر طول.";
+  if(r.Lw<1.5) iss.push("طول الحوائط المطلوب "+ar(r.Lw,2)+" م أقل من ١٫٥ م — أقصر من الحد العملي لحائط قص؛ زوّد سمك الحائط أو استخدم إطارات مقاومة للممانعة.");
+  if(r.Ws>0 && r.Ws/r.Vc<60) iss.push("نسبة الحديد "+ar(r.Ws/r.Vc,0)+" كجم/م³ منخفضة — حوائط القص محتاجة تسليح حدّي وحدود (boundary elements) مش أقل من ٩٠–١٢٠ كجم/م³.");
   if(r.vGap<r.vgap) iss.push("القص "+ar(r.vGap,1)+"٪ من الوزن أقل من الحد الأدنى "+ar(r.vgap,1)+"٪ — راجع معامل المنطقة أو معامل الأهمية، مبنى بلا مقاومة زلزالية كافية خطر.");
   if(r.vGap>20) iss.push("القص "+ar(r.vGap,1)+"٪ عالي — إما منطقة قوية أو معامل مقاومة R صغير؛ راجع النظام الإنشائي.");
   if(r.T>2.0) iss.push("الدور "+ar(r.T,3)+" ث طويل — المبنى مرن، والطريقة الساكنة المكافئة أقل دقة فوق ٢ ث.");
@@ -481,6 +526,17 @@ function distTable(r){
     rows.push('<tr><td>'+ar(i,0)+'</td><td>'+ar(f.h,1)+' م</td><td>'+ar(f.f,1)+' ك.ن</td><td>'+ar(f.v,1)+' ك.ن</td><td>'+ar(f.f/r.W*100,2)+'٪</td></tr>');
   }
   tbl("dTbl",rows);
+}
+
+function wallTable(r){
+  var rows=[], list=[0.15,0.20,0.25,0.30,0.40];
+  for(var i=0;i<list.length;i++){
+    var d=run({floors:r.n,floorH:r.floorH,wf:r.wf,ct:r.ct,sds:r.sds,imp:r.imp,resp:r.resp,vgap:r.vgap,
+      tw:list[i],tau:r.tau,rho:r.rho,pc:r.pc,ps:r.ps});
+    var cur=(Math.abs(list[i]-r.tw)<1e-9)?' style="outline:1px solid rgba(240,180,41,.55)"':'';
+    rows.push('<tr data-tw="'+list[i]+'"'+cur+'><td><b>'+ar(list[i],2)+'</b> م</td><td>'+ar(d.Lw,2)+' م</td><td>'+ar(d.Vc,2)+'</td><td>'+ar(d.Ws,0)+' كجم</td><td>'+ar(d.cTot2,0)+'</td><td>'+ar(d.perM,0)+'</td></tr>');
+  }
+  tbl("wTbl",rows);
 }
 
 function scene(r){
@@ -547,15 +603,18 @@ function render(){
   set("oV",r.V,0); set("oGap",r.vGap,1); set("oT",r.T,3); set("oCs",r.cs,4);
   set("oW",r.W,0); set("oH",r.H,1); set("oMo",r.Mo,0); set("oCs0",r.cs0,4);
   set("oCsMin",r.csMin,4); set("oF1",r.forces[r.n]?r.forces[r.n].f:0,1);
+  set("oLw",r.Lw,2); set("oAw",r.Aw,1); set("oVc",r.Vc,2); set("oWs",r.Ws,0);
+  set("oConc",r.cConc,0); set("oSteel",r.cSteel,0); set("oTot",r.cTot2,0); set("oPerM",r.perM,0);
   set("oFn",r.forces[1]?r.forces[1].f:0,1); set("oSum",r.sumF,1); set("oDen",r.denom,0);
-  note(r); floorsTable(r); respTable(r); distTable(r); scene(r);
+  note(r); floorsTable(r); respTable(r); distTable(r); wallTable(r); scene(r);
   window.__zalzal.values={floors:r.floors,floorH:r.floorH,wf:r.wf,ct:r.ct,sds:r.sds,imp:r.imp,
     resp:r.resp,n:r.n,H:r.H,T:r.T,cs0:r.cs0,csMin:r.csMin,cs:r.cs,W:r.W,V:r.V,denom:r.denom,
     vGap:r.vGap,Mo:r.Mo,sumF:r.sumF,Ftop:r.forces[1]?r.forces[1].f:0,F1:r.forces[r.n]?r.forces[r.n].f:0,
-    status:r.st};
+    tw:r.tw,tau:r.tau,rho:r.rho,Lw:r.Lw,Aw:r.Aw,Vc:r.Vc,Ws:r.Ws,cConc:r.cConc,cSteel:r.cSteel,
+    cTot2:r.cTot2,nWall:r.nWall,perM:r.perM,status:r.st};
 }
 
-var IDS=["floors","floorH","wf","ct","sds","imp","resp","vgap"];
+var IDS=["floors","floorH","wf","ct","sds","imp","resp","vgap","tw","tau","rho","pc","ps"];
 IDS.forEach(function(id){
   var n=$(id), rg=$(id+"R");
   n.addEventListener("input",function(){ show(id); render(); });
@@ -568,6 +627,12 @@ $("fTbl").getElementsByTagName("tbody")[0].addEventListener("click",function(e){
   while(t&&t!==this&&!(t.getAttribute&&t.getAttribute("data-n"))) t=t.parentNode;
   if(!t||t===this) return;
   $("floors").value=t.getAttribute("data-n"); show("floors"); render(); ping();
+});
+$("wTbl").getElementsByTagName("tbody")[0].addEventListener("click",function(e){
+  var t=e.target;
+  while(t&&t!==this&&!(t.getAttribute&&t.getAttribute("data-tw"))) t=t.parentNode;
+  if(!t||t===this) return;
+  $("tw").value=t.getAttribute("data-tw"); show("tw"); render(); ping();
 });
 $("rTbl").getElementsByTagName("tbody")[0].addEventListener("click",function(e){
   var t=e.target;
