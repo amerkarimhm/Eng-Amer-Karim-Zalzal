@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التوثيق — حاسبة القص القاعدي الزلزالي · Eng Amer Karim</title>
+<meta name="description" content="توثيق حاسبة الزلزال: الدور الأساسي، معامل القص، القص القاعدي، توزيع القوى على الأدوار، قص كل دور وعزم الانقلاب، مع مثال محلول والمصادر وحدود الاستخدام والاختبارات المتطرفة.">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="التوثيق — حاسبة القص القاعدي الزلزالي">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Zalzal/docs.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1220;--card:#101b2d;--line:#1e2f47;--ink:#e9f0fb;--mut:#96a7c2;--gold:#ffd08a;--mint:#8ff0b8;--blue:#9fc7ff}
+body{margin:0;background:radial-gradient(1000px 520px at 85% -10%,#132340 0%,var(--bg) 60%);color:var(--ink);
+ font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.85}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(9,16,29,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+.hd{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.brand{font-weight:800}
+.back{margin-inline-start:auto;color:#cfe0ff;text-decoration:none;background:#16233a;border:1px solid var(--line);
+ border-radius:999px;padding:6px 13px;font-size:.88rem}
+.back:hover{border-color:#33507d}
+h1{font-size:1.9rem;line-height:1.4;margin:26px 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+h2{font-size:1.22rem;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 4px;color:#cfe0ff}
+p{color:#c8d6ea}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+ul,ol{color:#c8d6ea;padding-inline-start:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid #1a2942;vertical-align:top}
+th{background:#0d1930;color:#b9c9e4;font-size:.84rem}
+tr:last-child td{border-bottom:none}
+code{background:#0b1626;border:1px solid #1d2f49;border-radius:6px;padding:1px 6px;font-size:.9em;color:#cfe6ff;direction:ltr;unicode-bidi:isolate}
+.eq{background:#0b1626;border:1px solid #1d2f49;border-inline-start:3px solid var(--blue);border-radius:10px;
+ padding:9px 12px;margin:8px 0;direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace;
+ font-size:.92rem;color:#d8ecff;overflow-x:auto}
+.eq b{color:var(--gold)}
+.note{background:#0b1a2c;border:1px solid #1e3350;border-inline-start:3px solid var(--mint);border-radius:10px;padding:11px 14px;color:#c8d8ef;font-size:.92rem}
+.warn{background:#241a0d;border-color:#5a3f1c;border-inline-start-color:#ffb86b;color:#ffd9a8}
+.num{direction:ltr;display:inline-block}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 34px;color:var(--mut);font-size:.88rem}
+footer a{color:#a9c4ea;text-decoration:none;margin-inline-end:12px}
+footer a:hover{color:#e8f0ff}
+@media(max-width:600px){h1{font-size:1.45rem}.eq{font-size:.84rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd"><div class="brand">Eng Amer Karim</div><a class="back" href="index.html">الحاسبة ←</a></div></header>
+<div class="wrap">
+<h1>التوثيق — حاسبة القص القاعدي الزلزالي</h1>
+<p class="sub">المعادلات، الرموز والوحدات، مثال محلول بالأرقام، المصادر، حدود الاستخدام، حدود الإدخال، والاختبارات المتطرفة.</p>
+
+<h2>١. الفكرة في سطرين</h2>
+<div class="card">
+<p>الزلزال بيحرّك الأرض، والمبنى بيقاوم بحكم كتلته، فبيتولّد عند القاعدة قوة أفقية مكافئة اسمها <b>القص القاعدي</b> بتتناسب مع وزن المبنى ومعامل قص بيعتمد على تعجيل الطيف ومعامل الأهمية ومعامل مقاومة النظام.</p>
+<p>القوة دي بتتوزّع على الأدوار بحسب وزن كل دور وارتفاعه، فيطلع لكل دور قوة أفقية وقص وعزم انقلاب عند القاعدة.</p>
+</div>
+
+<h2>٢. الرموز والوحدات</h2>
+<div class="card">
+<table>
+<thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th></tr></thead><tbody>
+<tr><td><code>n</code></td><td>عدد الأدوار</td><td>دور</td></tr>
+<tr><td><code>h</code></td><td>ارتفاع الدور</td><td>م</td></tr>
+<tr><td><code>H</code></td><td>الارتفاع الكلي = n × h</td><td>م</td></tr>
+<tr><td><code>Ct</code></td><td>معامل النظام في حساب الدور</td><td>—</td></tr>
+<tr><td><code>T</code></td><td>الدور الأساسي للمبنى</td><td>ث</td></tr>
+<tr><td><code>Sds</code></td><td>تعجيل الطيف التصميمي</td><td>g</td></tr>
+<tr><td><code>I</code></td><td>معامل الأهمية</td><td>—</td></tr>
+<tr><td><code>R</code></td><td>معامل مقاومة النظام</td><td>—</td></tr>
+<tr><td><code>Cs</code></td><td>معامل القص الزلزالي</td><td>—</td></tr>
+<tr><td><code>w</code></td><td>وزن الدور الواحد</td><td>ك.ن</td></tr>
+<tr><td><code>W</code></td><td>وزن المبنى الكلي = n × w</td><td>ك.ن</td></tr>
+<tr><td><code>V</code></td><td>القص القاعدي</td><td>ك.ن</td></tr>
+<tr><td><code>Fi</code></td><td>القوة الأفقية على الدور i</td><td>ك.ن</td></tr>
+<tr><td><code>hi</code></td><td>ارتفاع الدور i من القاعدة</td><td>م</td></tr>
+<tr><td><code>Mo</code></td><td>عزم الانقلاب عند القاعدة</td><td>ك.ن.م</td></tr>
+</tbody></table>
+<p class="note">الوحدة ك.ن = كيلونيوتن ≈ ٠٫١٠٢ طن قوة. لو مدخلاتك بالطن: ١ طن ≈ ٩٫٨١ ك.ن.</p>
+</div>
+
+<h2>٣. المعادلات</h2>
+<div class="card">
+<h3>٣٫١ الارتفاع الكلي والدور الأساسي</h3>
+<div class="eq">H = n × h  &nbsp;[m]</div>
+<div class="eq">T = C<sub>t</sub> × H<sup>0.75</sup>  &nbsp;[s]</div>
+<p>Ct = ٠٫٠٤٨ للإطارات الخرسانية المقاومة للممانعة و٠٫٠٧٣ للإطارات الفولاذية (قيم تقريبية متداولة للطريقة الساكنة المكافئة).</p>
+
+<h3>٣٫٢ معامل القص</h3>
+<div class="eq">C<sub>s</sub> = S<sub>ds</sub> × I / R</div>
+<div class="eq">C<sub>s,min</sub> = max(0.044 × S<sub>ds</sub> × I , 0.01)</div>
+<div class="eq">C<sub>s,used</sub> = max(C<sub>s</sub> , C<sub>s,min</sub>)</div>
+
+<h3>٣٫٣ القص القاعدي</h3>
+<div class="eq">W = n × w  &nbsp;[kN]</div>
+<div class="eq">V = C<sub>s,used</sub> × W  &nbsp;[kN]</div>
+
+<h3>٣٫٤ توزيع القوى على الأدوار</h3>
+<div class="eq">F<sub>i</sub> = V × (w<sub>i</sub> × h<sub>i</sub>) / Σ(w<sub>j</sub> × h<sub>j</sub>)  &nbsp;[kN]</div>
+<p>بافتراض وزن متساوٍ لكل دور: F<sub>i</sub> = V × i / Σj، فيطلع التوزيع خطي مع رقم الدور، ومجموع القوى = V بالضبط.</p>
+
+<h3>٣٫٥ قص الدور وعزم الانقلاب</h3>
+<div class="eq">V<sub>i</sub> = Σ<sub>j≥i</sub> F<sub>j</sub>  &nbsp;[kN]</div>
+<div class="eq">M<sub>o</sub> = Σ F<sub>i</sub> × h<sub>i</sub>  &nbsp;[kN·m]</div>
+</div>
+
+<h2>٤. مثال محلول</h2>
+<div class="card">
+<p><b>المدخلات:</b> ٨ أدوار · ارتفاع الدور ٣٫٢ م · وزن الدور ١٥٠٠ ك.ن · Ct ٠٫٠٤٨ · Sds ٠٫٤٠ g · I ١٫٠ · R ٥ · حد أدنى للقص ٥٪.</p>
+<table>
+<thead><tr><th>الخطوة</th><th>الحساب</th><th>النتيجة</th></tr></thead><tbody>
+<tr><td>الارتفاع الكلي</td><td>٨ × ٣٫٢</td><td><b>٢٥٫٦ م</b></td></tr>
+<tr><td>الدور الأساسي</td><td>٠٫٠٤٨ × ٢٥٫٦^٠٫٧٥ = ٠٫٠٤٨ × ١١٫٣٨</td><td><b>٠٫٥٤٦ ث</b></td></tr>
+<tr><td>معامل القص</td><td>٠٫٤٠ × ١٫٠ ÷ ٥</td><td><b>٠٫٠٨٠</b></td></tr>
+<tr><td>الحد الأدنى</td><td>٠٫٠٤٤ × ٠٫٤٠ × ١٫٠ = ٠٫٠١٧٦ (أكبر من ٠٫٠١)</td><td>٠٫٠١٧٦ — الحساب أعلى فيُستخدم ٠٫٠٨٠</td></tr>
+<tr><td>وزن المبنى</td><td>٨ × ١٥٠٠</td><td><b>١٢٬٠٠٠ ك.ن</b></td></tr>
+<tr><td>القص القاعدي</td><td>٠٫٠٨٠ × ١٢٬٠٠٠</td><td><b>٩٦٠ ك.ن</b> (٨٪ من الوزن)</td></tr>
+<tr><td>Σ وزن × ارتفاع</td><td>١٥٠٠ × ٣٫٢ × (١+٢+…+٨) = ٤٨٠٠ × ٣٦</td><td><b>١٧٢٬٨٠٠ ك.ن.م</b></td></tr>
+<tr><td>قوة الدور الأول</td><td>٩٦٠ × (١ ÷ ٣٦)</td><td><b>٢٦٫٧ ك.ن</b></td></tr>
+<tr><td>قوة الدور الأخير</td><td>٩٦٠ × (٨ ÷ ٣٦)</td><td><b>٢١٣٫٣ ك.ن</b></td></tr>
+<tr><td>مجموع القوى</td><td>٢٦٫٧ + … + ٢١٣٫٣</td><td><b>٩٦٠ ك.ن</b> = V ✓</td></tr>
+<tr><td>عزم الانقلاب</td><td>Σ Fi × hi = ٨٥٫٣٣ × ٢٠٤</td><td><b>١٧٬٤٠٨ ك.ن.م</b></td></tr>
+</tbody></table>
+<p class="note">الحالة: <b>منظومة متوازنة</b> — الدور ٠٫٥٤٦ ث داخل المدى، ونسبة القص ٨٪ أكبر من الحد الأدنى ٥٪ وأقل من ٢٠٪.</p>
+</div>
+
+<h2>٥. المصادر</h2>
+<div class="card">
+<ul>
+<li>ECP 201 — الكود المصري لحساب الأحمال والقوى (باب الأحمال الزلزالية): الطريقة الساكنة المكافئة وتوزيع القوى على الأدوار.</li>
+<li>ASCE 7 — <i>Minimum Design Loads and Associated Criteria for Buildings</i>: معادلة الدور T = Ct·H^x، معامل القص Cs، والحد الأدنى ٠٫٠٤٤·Sds·I.</li>
+<li>UBC / IBC — التوزيع الخطي للقوى Fx = V·wx·hx/Σwi·hi، وأساسه أن القوة تتناسب مع وزن الدور وارتفاعه.</li>
+<li>Chopra, A. K. — <i>Dynamics of Structures</i>: أساس الطريقة الساكنة المكافئة وحدود صلاحيتها.</li>
+<li>Paulay, T. &amp; Priestley, M. J. N. — <i>Seismic Design of Reinforced Concrete and Masonry Buildings</i>: معنى معامل المقاومة R والتفاصيل المطلوبة.</li>
+</ul>
+<p class="note warn">أرقام البنود والصفحات في المراجع مش مذكورة لأنها بتختلف بين الطبعات؛ المعادلات وأسماء المراجع هي اللي متأكد منها.</p>
+</div>
+
+<h2>٦. حدود الاستخدام</h2>
+<div class="card">
+<ul>
+<li>الطريقة الساكنة المكافئة مناسبة للمباني المنتظمة في الارتفاع والمسقط، واللي دورها أقل من ٢ ث تقريبًا. المباني غير المنتظمة أو المرنة تحتاج تحليل طيفي أو زمني.</li>
+<li>بتفترض وزن متساوٍ لكل دور — لو الأدوار مختلفة استخدم التوزيع الفعلي لكل دور.</li>
+<li>مفيش هنا التحقق من الانتظام، ولا التواء، ولا drift، ولا مقاومة القص للأدوار، ولا تصميم التسليح — دي كلها خطوات لازمة بعد الرقم ده.</li>
+<li>مفيش تفاعل تربة–منشأ ولا تأثير الموقع على الطيف بشكل مباشر: Sds بيدخل كمدخل جاهز من الكود.</li>
+<li>المبنى بيتصور ككتلة واحدة عند القاعدة؛ مفيش توزيع على محاور أو حوائط، ولا حساب إجهادات العناصر.</li>
+<li>القيم إرشادية للتصور والمقارنة الأولية، مش بديل عن تحليل إنشائي معتمد.</li>
+</ul>
+</div>
+
+<h2>٧. حدود الإدخال والأخطاء</h2>
+<div class="card">
+<table>
+<thead><tr><th>المدخل</th><th>المدى</th><th>التصرف</th></tr></thead><tbody>
+<tr><td>عدد الأدوار</td><td><span class="num">3 – 30</span></td><td>عدد صحيح</td></tr>
+<tr><td>ارتفاع الدور</td><td><span class="num">2.8 – 5 m</span></td><td>لأقرب ٠٫١ م</td></tr>
+<tr><td>وزن الدور</td><td><span class="num">500 – 6000 kN</span></td><td>لأقرب ١٠٠ ك.ن</td></tr>
+<tr><td>معامل النظام Ct</td><td><span class="num">0.03 – 0.09</span></td><td>لأقرب ٠٫٠٠١</td></tr>
+<tr><td>تعجيل الطيف Sds</td><td><span class="num">0.05 – 1.20 g</span></td><td>لأقرب ٠٫٠١</td></tr>
+<tr><td>معامل الأهمية I</td><td><span class="num">1.0 – 1.5</span></td><td>لأقرب ٠٫٠٥</td></tr>
+<tr><td>معامل المقاومة R</td><td><span class="num">2 – 8</span></td><td>لأقرب ٠٫٥</td></tr>
+<tr><td>أدنى نسبة قص</td><td><span class="num">1 – 20 %</span></td><td>لأقرب ٠٫٥٪</td></tr>
+<tr><td>خانة فاضية أو نص</td><td>—</td><td>بترجع للحد الأدنى بدل NaN، وملاحظة بتقول كده</td></tr>
+</tbody></table>
+<p>مفيش قسمة على صفر: عدد الأدوار بحد أدنى ٣، ووزن الدور ٥٠٠ ك.ن، و R بحد أدنى ٢، وΣ وزن × ارتفاع دايمًا أكبر من صفر.</p>
+</div>
+
+<h2>٨. الاختبارات المتطرفة</h2>
+<div class="card">
+<p>حالة التقييم: <b>منظومة متوازنة</b> لو القص ≥ الحد الأدنى و ≤ ٢٠٪ والدور بين ٠٫١ و٢ ث، و<b>قص أقل من الحد الأدنى</b> / <b>الدور طويل</b> كأخطاء، و<b>قص عالي</b> / <b>مبنى صلب</b> كتحذيرات.</p>
+<table>
+<thead><tr><th>الحالة</th><th>المدخلات</th><th>النتيجة</th></tr></thead><tbody>
+<tr><td>أقصى حالة</td><td>٣٠ دور · ٥ م · ٦٠٠٠ ك.ن/دور · Ct ٠٫٠٩ · Sds ١٫٢ · I ١٫٥ · R ٨</td><td>H ١٥٠٫٠ م · T ٣٫٨٥٨ ث · <b>V ٤٠٬٥٠٠ ك.ن</b> · ٢٢٫٥٪ · صفر NaN</td></tr>
+<tr><td>أصغر حالة</td><td>٣ أدوار · ٢٫٨ م · ٥٠٠ ك.ن · Ct ٠٫٠٣ · Sds ٠٫٠٥ · I ١ · R ٢</td><td>H ٨٫٤ م · T ٠٫١٤٨ ث · <b>V ٣٨ ك.ن</b> · ٢٫٥٪ → خطأ «أقل من الحد الأدنى» · صفر NaN</td></tr>
+<tr><td>قيم فوق الحد</td><td>كل الخانات ٩٩٩</td><td>بتتقص على الحدود العليا والحساب بيكمل، صفر NaN</td></tr>
+<tr><td>خانات فاضية</td><td>كل الخانات فاضية</td><td>بترجع للحد الأدنى · صفر NaN · ملاحظة بتقول إن القيم اتظبطت</td></tr>
+<tr><td>قيم سالبة ونصوص</td><td>−٤ · «abc» · «؟»</td><td>بترجع للحد الأدنى · صفر NaN</td></tr>
+<tr><td>الحالات الجاهزة الأربعة</td><td>سكني ٥ · مدرسة ٣ · برج ١٢ · برج ٢٠</td><td>كلها <b>منظومة متوازنة</b>: V ٢٧٠ ك.ن (٦٪) · ٢٦٣ (٦٫٣٪) · ١٬٧٦٠ (٦٫٧٪) · ٢٬٤٠٠ (٦٫٧٪)</td></tr>
+</tbody></table></div>
+
+<h2>ملاحظة على الأرقام</h2>
+<div class="card"><p>كل رقم في الصفحة متاح للقراءة برمجياً من <code>window.__zalzal.values</code> بعد أي تعديل. لو راجعت رقم ولقيته مختلف، القياس هو المرجع.</p></div>
+
+<div class="foot">Eng Amer Karim — حاسبة القص القاعدي الزلزالي · <a href="index.html">الحاسبة</a></div>
+</div>
+</body>
+</html>
